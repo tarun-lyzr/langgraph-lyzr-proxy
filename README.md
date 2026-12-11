@@ -42,8 +42,6 @@ LYZR_AGENT_ID=6b1bdaf9bb5e34ecf67009ec
 - `LYZR_AGENT_ID`: passed as the `model` parameter
  
 ## 3. Run
- 
-Requires **Python 3.10+** and **LangChain 1.x / LangGraph 1.x**. If you run it on Python 3.9 or LangChain 0.3, it fails with `ModuleNotFoundError: No module named 'langchain.messages'` or `NameError: name 'AnyMessage' is not defined`.
 
 ```
 python3 -m venv env                   # use Python 3.10 or newer
@@ -69,14 +67,6 @@ llm = init_chat_model(
 ```
  
 The same pattern works for any OpenAI-compatible framework (CrewAI, OpenAI SDK, LlamaIndex): set `base_url` to Lyzr and `model` to the Agent ID.
- 
-## Files
- 
-| File | What it does |
-|---|---|
-| `client.py` | LLM client pointed at Lyzr |
-| `tools.py` | 7 tools, all free APIs with no keys, grouped into `RESEARCH_TOOLS` and `UTILITY_TOOLS` |
-| `agent.py` | Router graph (classify → sub-agents → synthesize), the prompts, and a CLI with chat memory |
  
 ## Tools
  
